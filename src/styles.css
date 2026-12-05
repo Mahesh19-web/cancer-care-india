@@ -1,5 +1,64 @@
+/* Friendly neutral palette — avoid the green theme and keep contrast accessible. */
+:root {
+  color-scheme: light;
+  --ink: #292b35;
+  --muted: #656a78;
+  --surface: #ffffff;
+  --surface-soft: #f7f7fa;
+  --line: #e7e7ed;
+  --accent: #6254a3;
+  --accent-dark: #4c4087;
+  --accent-soft: #eeebf8;
+  --highlight: #d98767;
+}
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 24px; }
-body { margin: 0; font-family: Inter, 'Noto Sans Gujarati', 'Noto Sans Devanagari', Arial, sans-serif; color: #29483d; background: #fff; }
-button, input, select { font: inherit; }
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #e5a56d; outline-offset: 3px; }
+body {
+  margin: 0;
+  font-family: Inter, 'Noto Sans Gujarati', 'Noto Sans Devanagari', Arial, sans-serif;
+  color: var(--ink);
+  background: var(--surface);
+}
+button, input, select, textarea { font: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--highlight);
+  outline-offset: 3px;
+}
+::selection { color: #292b35; background: #e8e2fa; }
+
+/* Component styles are scoped by Angular; these overrides unify them in a
+   calm purple, white, and warm-neutral palette after deployment. */
+app-root { --theme-ink: #292b35; --theme-muted: #656a78; --theme-accent: #6254a3; }
+app-root .brand, app-root h1, app-root .section-heading h2,
+app-root .feature-band h2, app-root .campaign h2, app-root .support-card h2,
+app-root .value-card h3, app-root .topic-card strong, app-root .faq-item > button,
+app-root .modal h2 { color: var(--ink); }
+app-root .eyebrow, app-root .text-link, app-root .notice a,
+app-root .read-link, app-root .faq-item > button span + span { color: var(--accent); }
+app-root .brand-mark, app-root .quick-links a > span, app-root .value-card > span,
+app-root .topic-icon, app-root .notice > span, app-root .modal-close {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+app-root .primary { background: var(--accent); color: #fff; }
+app-root .primary:hover { background: var(--accent-dark); }
+app-root .hero { background: #f7f5fb; }
+app-root .sun-orb { background: #e9e4f5; }
+app-root .art-card { background: #fff2eb; }
+app-root .quick-links a, app-root .value-card, app-root .topic-card,
+app-root .notice, app-root .support-card, app-root .search-box,
+app-root .contact input, app-root .contact textarea { border-color: var(--line); }
+app-root .quick-links a, app-root .topic-card { color: var(--ink); }
+app-root .feature-band { background: #f3f0fa; }
+app-root .campaign { background: #51477c; }
+app-root .campaign .eyebrow { color: #e7defc; }
+app-root .campaign p { color: #f2effa; }
+app-root .support-card, app-root .notice { background: var(--surface-soft); }
+app-root .faq-item { border-color: var(--line); }
+app-root footer { background: #f7f7fa; }
+app-root .form-status { color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
