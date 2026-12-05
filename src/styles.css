@@ -1,4 +1,5 @@
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; font-family: Inter, Arial, sans-serif; color: #2f1739; background: #fff; }
-button, input { font: inherit; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { margin: 0; font-family: Inter, 'Noto Sans Gujarati', 'Noto Sans Devanagari', Arial, sans-serif; color: #29483d; background: #fff; }
+button, input, select { font: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #e5a56d; outline-offset: 3px; }
